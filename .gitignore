@@ -1,0 +1,22 @@
+# 秘密の値
+.env
+.env.*
+!.env.example
+
+# Claude Code の個人用設定
+CLAUDE.local.md
+.claude/settings.local.json
+
+# PC ごとの設定（ひな形の config.example.json だけを追跡する）
+/config.json
+
+# 実行時に生成されるもの
+logs/
+*.log
+
+# Node.js
+node_modules/
+
+# ビルド結果と、DB の作業用コピー・予備
+dist/
+/data/

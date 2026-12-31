@@ -1,0 +1,151 @@
+// 画面の英語表記。docs/ui.md 第 2 節の対訳表に揃える。
+// 画面に出す文言は、なるべくここの定数を使う（表記のぶれを防ぐため）。
+
+import type { ConnectionState, DiffCellState, DiffStatus, HashingMode } from "../shared/types.ts";
+
+export const T = {
+  appName: "filemanager",
+
+  // 画面名（docs/ui.md 第 3 節）
+  syncGroups: "Sync groups",
+  groupStatus: "Group status",
+  differences: "Differences",
+  fileDetails: "File details",
+  review: "Review",
+  trash: "Trash",
+  history: "History",
+  exclusions: "Exclusions",
+  drives: "Drives",
+  settings: "Settings",
+
+  // 用語
+  syncGroup: "Sync group",
+  location: "Location",
+  locations: "Locations",
+  priority: "Priority",
+  scan: "Scan",
+  scanAll: "Scan all",
+  scanFolderHint: "Scan this folder on all connected locations",
+  notScanned: "Not scanned",
+  verify: "Verify",
+  action: "Action",
+  hashing: "Hashing",
+  lastScan: "Last scan",
+  lastSynced: "Last synced",
+  files: "Files",
+  size: "Size",
+  path: "Path",
+  name: "Name",
+  status: "Status",
+  keeps: "Keeps",
+  keepsAll: "All files",
+  keepsPartial: "Some files (send only)",
+  primary: "Primary location",
+  primaryNone: "None (newest version)",
+  sourceRules: "Source rules",
+  pattern: "Pattern",
+  alwaysFrom: "Always from",
+  applyRules: "Apply rules",
+  compareVersions: "Compare versions",
+  favorite: "Favorite",
+  favoritesOnly: "Favorites only",
+  description: "Description",
+  tags: "Tags",
+  hasDescription: "Has description",
+  generateWithAi: "Generate with AI",
+  prompt: "Prompt",
+  prompts: "Prompts",
+  customPrompt: "Custom prompt",
+  generate: "Generate",
+  stop: "Stop",
+  useThisDraft: "Use this draft",
+  newDraft: "New draft",
+  reviseDescription: "Revise description",
+  revise: "Revise",
+  useThisRevision: "Use this revision",
+  llmServer: "LLM server",
+  testConnection: "Test connection",
+  thumbnailFolder: "Thumbnail folder",
+  showInExplorer: "Show in Explorer",
+  downloadToPreview: "Download to preview",
+
+  // 操作
+  newGroup: "+ New group",
+  addLocation: "+ Add location",
+  viewDifferences: "View differences",
+  check: "Check",
+  add: "Add",
+  save: "Save",
+  cancel: "Cancel",
+  remove: "Remove",
+  deleteGroup: "Delete group",
+  moveUp: "Move up",
+  moveDown: "Move down",
+  openDrives: "Open Drives",
+  view: "View",
+  hide: "Hide",
+  dismiss: "Dismiss",
+  resume: "Resume",
+  confirmDrop: "Confirm, this is expected",
+  showFolders: "Show folders",
+  folder: "Folder",
+  folders: "Folders",
+
+  // スキャンの状態（S1、S2）
+  activity: "Activity",
+  noActivity: "No activity",
+  never: "Never",
+  scanInProgress: "Scan in progress",
+  onlineOnly: "Online-only",
+  hashed: "Hashed",
+  unreadable: "Unreadable",
+  notHashed: "Not hashed",
+  needsReview: "Needs review",
+  showIdentical: "Show identical",
+  notHashedOnly: "Not hashed only",
+  showReasons: "Show reasons",
+  filterByPath: "Filter by path",
+  all: "All",
+  refresh: "Refresh",
+  reason: "Reason",
+  modified: "Modified",
+  hash: "Hash",
+  state: "State",
+} as const;
+
+export const CONNECTION_LABEL: Record<ConnectionState, string> = {
+  connected: "Connected",
+  missing: "Not connected",
+  "no-db": "Not connected",
+  "id-mismatch": "Not connected",
+  "db-error": "Database error",
+};
+
+export const HASHING_LABEL: Record<HashingMode, string> = {
+  "on-scan": "On scan",
+  "on-demand": "On demand",
+};
+
+/** 差分の状態（docs/ui.md 第 2 節） */
+export const STATUS_LABEL: Record<DiffStatus, string> = {
+  identical: "Identical",
+  new: "New",
+  deleted: "Deleted",
+  moved: "Moved",
+  conflict: "Conflict",
+  "case-mismatch": "Case mismatch",
+  "needs-hash": "Needs hash",
+};
+
+/** 同期先のセルの記号と表記（docs/ui.md S3「同期先のセルの記号」） */
+export const CELL_LABEL: Record<DiffCellState, { symbol: string; label: string }> = {
+  present: { symbol: "●", label: "Present" },
+  likely: { symbol: "◐", label: "Likely identical" },
+  different: { symbol: "▲", label: "Different" },
+  "online-only": { symbol: "☁", label: "Online-only" },
+  missing: { symbol: "✕", label: "Missing" },
+  moved: { symbol: "→", label: "Moved" },
+  unknown: { symbol: "?", label: "Unreadable" },
+  excluded: { symbol: "─", label: "Not connected" },
+  "not-kept": { symbol: "○", label: "Not kept here" },
+};

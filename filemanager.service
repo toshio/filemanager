@@ -1,0 +1,27 @@
+# filemanager を systemd のサービスとして動かす（WSL の Ubuntu 用）。
+# 配置の手順は README.md の「サービスとして動かす（systemd）」を参照。
+# @USER@、@DIR@、@NODE@ は配置するときに置き換える（README の sed のコマンドで置き換わる）。
+#   @USER@ : アプリを動かすユーザー（sudoers に足した行のユーザーと同じにする）
+#   @DIR@  : このリポジトリのディレクトリ
+#   @NODE@ : node の絶対パス（command -v node の結果）
+
+[Unit]
+Description=filemanager (sync photo and video folders)
+After=network.target
+
+[Service]
+Type=simple
+User=@USER@
+WorkingDirectory=@DIR@
+# 起動のたびに画面をビルドする（git pull のあとも、サービスを再起動すれば新しい画面になる）
+ExecStartPre=@NODE@ scripts/build-web.ts
+ExecStart=@NODE@ src/server/main.ts
+# 止めるときは SIGTERM を送る。サーバーは各同期先の DB を書き戻してから終わるので、少し長めに待つ
+KillSignal=SIGTERM
+TimeoutStopSec=120
+Restart=on-failure
+RestartSec=10
+# Drives 画面のマウント・解除は sudo -n を使うので、NoNewPrivileges などの sudo を妨げる設定は入れない
+
+[Install]
+WantedBy=multi-user.target

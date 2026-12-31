@@ -1,0 +1,91 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 3000
+  },
+  "llm": {
+    "baseUrl": "http://localhost:1234/v1",
+    "model": "",
+    "temperature": 0.3,
+    "timeoutSec": 300
+  },
+  "backups": {
+    "keep": 5,
+    "intervalMinutes": 60
+  },
+  "groups": [
+    {
+      "id": "example-photos",
+      "name": "Photos",
+      "primary": "example-photos-local",
+      "locations": [
+        {
+          "id": "example-photos-local",
+          "name": "Local",
+          "path": "/mnt/c/Family/Photo",
+          "hashing": "on-scan"
+        },
+        {
+          "id": "example-photos-onedrive",
+          "name": "OneDrive",
+          "path": "/mnt/c/Users/you/OneDrive/Family/Photo",
+          "hashing": "on-demand"
+        },
+        {
+          "id": "example-photos-google",
+          "name": "Google Drive",
+          "path": "/mnt/g/My Drive/Family/Photo",
+          "hashing": "on-demand"
+        }
+      ],
+      "rules": [
+        {
+          "pattern": ".picasa.ini",
+          "source": "example-photos-local"
+        }
+      ],
+      "prompts": [
+        {
+          "name": "Photo",
+          "system": "添付の写真を見て、写っているもの・場所・季節・雰囲気を日本語で 2〜4 文で説明してください。撮影日時や場所が与えられていれば織り込んでください。",
+          "extensions": [
+            ".jpg",
+            ".jpeg",
+            ".heic",
+            ".png"
+          ]
+        },
+        {
+          "name": "Family event",
+          "system": "家族の行事の写真です。{folder} というフォルダー名も手がかりに、いつ・どこで・何をしているところかを日本語で短く書いてください。"
+        }
+      ]
+    },
+    {
+      "id": "example-videos",
+      "name": "Videos",
+      "primary": "example-videos-local",
+      "locations": [
+        {
+          "id": "example-videos-local",
+          "name": "Local",
+          "path": "/mnt/c/Family/Video",
+          "hashing": "on-scan",
+          "partial": true
+        },
+        {
+          "id": "example-videos-google",
+          "name": "Google Drive",
+          "path": "/mnt/g/My Drive/Family/Video",
+          "hashing": "on-demand"
+        },
+        {
+          "id": "example-videos-hdd",
+          "name": "External HDD",
+          "path": "/mnt/e/Family/Video",
+          "hashing": "on-scan"
+        }
+      ]
+    }
+  ]
+}
